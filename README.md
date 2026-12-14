@@ -2,7 +2,7 @@
 
 [![Four updated. One missed. A K5 ferry ticket covers the K4 tram.](docs/cover.png)](https://cyber6058.github.io/tour-scope/)
 
-**[Try the replay](https://cyber6058.github.io/tour-scope/)** · [Watch 76 seconds](https://cyber6058.github.io/tour-scope/?video=1) · [Transcript](docs/demo.txt) · [Sentry captures](docs/evidence/) · [Verify the results](#verify-the-results)
+**[Try the replay](https://cyber6058.github.io/tour-scope/)** · [Watch 76 seconds](https://cyber6058.github.io/tour-scope/?video=1) · [Read the DEV submission](https://dev.to/cyber6058/my-agent-missed-the-ferry-sentry-showed-me-where-k5-vanished-32b0) · [Transcript](docs/demo.txt) · [Sentry captures](docs/evidence/) · [Verify the results](#verify-the-results)
 
 A price tracker refreshed every tour on its watchlist. The supplier replaced a harbor tram with an island ferry. Both lists still contained four offers.
 
