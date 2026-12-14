@@ -1,0 +1,52 @@
+TOURSCOPE   /   Four updated. One missed.
+A 76-second demonstration by cyber6058
+
+The video uses music and on-screen captions. This transcript includes the
+information shown on screen. The local demonstration was edited for pacing.
+The Sentry excerpts come from the separate recorded studies.
+
+00:00   A harbor tram ticket marked K4 sits behind a ferry ticket marked K5.
+        Four prices refreshed. Can you spot the missing tour?
+
+00:03   I ask a local Qwen model if all our scheduled checks succeeded.
+        TourScope takes the refresh route. It reads the watchlist and the
+        refresh receipt. Four out of four prices updated. No supplier pages
+        were consulted.
+
+00:10   Did we miss anything the supplier sells today? Now the model chooses
+        discovery. The first three offers match. The watchlist has a harbor
+        tram, K4, where the supplier now has an island ferry, K5. The agent
+        says “Covered.”
+
+00:18   Sentry trace 2602cfe2 shows one model call using 117 input tokens
+        and one output token. It took 129.77 ms of the 130.95 ms run.
+        Inference ran on a CPU with no hosted API fee.
+
+00:22   The supplier tool returned K5 on page two. The next tool received
+        two totals of four and a completion flag, with no actual IDs.
+
+00:31   Back in the local app, I pass both sets of IDs. The agent finds K5.
+        I try an interrupted feed. Three known IDs appear before a simulated
+        timeout. The IDs-only rule incorrectly says “Covered.”
+
+00:40   I require evidence that the scan ended before issuing an all-clear.
+        With a missing page the answer is “Unknown.” If K5 appears before
+        the timeout, the answer becomes “At least 1 unwatched: K5.”
+
+00:48   On a complete scan, Sentry trace 9fcc3fb1 shows an exact count of
+        one unwatched tour, K5.
+
+00:53   Across 16 synthetic feeds the full matches were 9, 11 and 16.
+        The false all-clears were 4, 4 and 0. IDs alone moved the mistakes
+        to a different set of cases.
+
+00:58   Sentry displayed page two above page one. 81 of 84 runs had tied
+        tool starts. I used a single UTC anchor and a monotonic timer.
+        In the repeat, zero runs had tied starts. All 84 answers matched,
+        including the incorrect one on trace ea49dbb8.
+
+01:06   A separate Sentry conversation groups two calls with 235 tokens.
+        The successful refresh and the missing ferry are both true.
+
+01:11   Replay the 16 cases and inspect the traces without signing in.
+        https://cyber6058.github.io/tour-scope/

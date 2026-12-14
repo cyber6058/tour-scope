@@ -18,3 +18,7 @@ coverage/
 .ruff_cache/
 node_modules/
 Thumbs.db
+
+# Local contest receipt for the publisher's personal records
+/creative-submission.json
+/work/creative-submission.json

@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+Four prices refreshed. Can you spot the missing tour?
+
+00:00:03.500 --> 00:00:07.000
+I ask Qwen to check the morning price updates.
+
+00:00:07.000 --> 00:00:10.500
+All four passed. The agent never opened the supplier catalog.
+
+00:00:10.500 --> 00:00:14.000
+Now I ask a different question about the same four tours.
+
+00:00:14.000 --> 00:00:18.000
+The ferry replaced the tram. The agent still says “Covered.”
+
+00:00:18.000 --> 00:00:22.500
+In this recorded failure, the model chose the right route.
+
+00:00:22.500 --> 00:00:26.500
+I follow the tool calls. Page two returned the ferry, K5.
+
+00:00:26.500 --> 00:00:31.000
+The next tool received two counts of four. The IDs were gone.
+
+00:00:31.000 --> 00:00:35.000
+I pass both sets of IDs. Now the agent finds the ferry.
+
+00:00:35.000 --> 00:00:39.500
+But lose page two and the same rule gives a false all-clear.
+
+00:00:39.500 --> 00:00:43.500
+I require a complete scan before claiming coverage.
+
+00:00:43.500 --> 00:00:48.000
+If K5 appeared before the timeout, I can prove a minimum.
+
+00:00:48.000 --> 00:00:52.500
+When every page arrives, I can report the exact count.
+
+00:00:52.500 --> 00:00:57.500
+IDs moved all four false clears. Requiring proof removed them.
+
+00:00:57.500 --> 00:01:02.000
+One more clue. Sentry displayed page two above page one.
+
+00:01:02.000 --> 00:01:06.500
+A shared clock fixed the order. All 84 answers stayed the same.
+
+00:01:06.500 --> 00:01:11.000
+In Conversations, I can see a clean refresh and a missing ferry together.
+
+00:01:11.000 --> 00:01:16.000
+Replay the 16 cases and inspect the traces. No login required.

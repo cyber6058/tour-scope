@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f9f7ef" />
+    <meta
+      name="description"
+      content="Compare a tour watchlist with a changing supplier catalog. Explore two studies of 84 recorded Sentry traces, find an overlooked ferry, and test what a partial scan can prove."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:url" content="https://cyber6058.github.io/tour-scope/" />
+    <meta
+      property="og:image:alt"
+      content="TourScope. Four updated. One missed. A K5 island ferry ticket covers the old K4 tram."
+    />
+    <meta property="og:title" content="TourScope · Four updated. One missed." />
+    <meta
+      property="og:description"
+      content="A travel agent’s false all-clear, reconstructed with Sentry Agent Tracing."
+    />
+    <meta
+      property="og:image"
+      content="https://cyber6058.github.io/tour-scope/cover.png"
+    />
+    <title>TourScope · The missing ferry</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data/study.js"></script>
+    <script defer src="baseline.js"></script>
+    <script defer src="data/aligned/study.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a href="#replay" class="skip">Skip to case controls</a>
+    <header>
+      <nav class="frame" aria-label="Main">
+        <a class="brand" href="./"
+          ><img src="mark.svg" width="36" height="36" alt="" />TourScope</a
+        >
+        <div class="links">
+          <a href="#replay">Replay</a><a href="#trace">Trace</a
+          ><a href="#results">Results</a><a href="#evidence">Sentry</a>
+        </div>
+        <a
+          class="source"
+          href="https://github.com/cyber6058/tour-scope"
+          target="_blank"
+          rel="noopener"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main class="frame">
+      <section class="intro" aria-labelledby="title">
+        <div>
+          <div class="micro mode">
+            <b></b><span id="mode">Recorded runs</span><i></i>Synthetic data<i
+            ></i>Qwen2.5
+          </div>
+          <h1 id="title">Four updated. <em>One missed.</em></h1>
+          <p>
+            Can a price tracker refresh every saved tour and still overlook the
+            island ferry?
+          </p>
+        </div>
+        <button class="play" id="watch">
+          <span aria-hidden="true">▶</span> Watch the demo · 1:16
+        </button>
+      </section>
+      <noscript
+        >This replay requires JavaScript.
+        <a href="demo.mp4">Watch the local agent run</a> or inspect the
+        <a href="data/spans.json">SDK spans</a>.</noscript
+      >
+
+      <section class="playground" id="replay" aria-label="Experiment controls">
+        <div class="rail">
+          <div role="group" aria-label="Featured cases" id="featured">
+            <button data-case="swap" aria-pressed="true">
+              <b>01</b> The swap
+            </button>
+            <button data-case="timeout" aria-pressed="false">
+              <b>02</b> Lost page
+            </button>
+            <button data-case="witness" aria-pressed="false">
+              <b>03</b> A clue
+            </button>
+          </div>
+          <label class="choose"
+            ><span aria-hidden="true" class="stack">▤</span
+            ><select aria-label="Choose one of 16 cases" id="case"></select
+            ><span aria-hidden="true" class="down">⌄</span></label
+          >
+        </div>
+        <div class="board">
+          <div class="lists">
+            <div class="question">
+              <div>
+                <span class="micro">Agent question</span
+                ><span class="route" id="route"></span>
+              </div>
+              <h2 id="prompt"></h2>
+              <button type="button" id="switch" class="textLink"></button>
+            </div>
+            <div id="tickets" class="tickets"></div>
+            <div id="explain" class="explain"></div>
+          </div>
+          <div class="result">
+            <p class="micro">Comparison rule</p>
+            <div
+              class="seg"
+              role="group"
+              id="policies"
+              aria-label="Comparison rule"
+            >
+              <button data-policy="counts" aria-pressed="true">Counts</button>
+              <button data-policy="ids" aria-pressed="false">IDs only</button>
+              <button data-policy="proof" aria-pressed="false">
+                IDs + proof
+              </button>
+            </div>
+            <div id="outcome" aria-live="polite" aria-atomic="true"></div>
+            <div class="moves">
+              <button id="advance" class="button"></button>
+              <a href="#trace" id="inspect"
+                >Inspect the trace <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="micro" id="tracename"></div>
+          <div id="numbers"></div>
+        </div>
+        <div id="live" hidden>
+          <form id="askForm">
+            <label for="q">Ask the local model</label
+            ><input
+              type="text"
+              id="q"
+              required
+              maxlength="260"
+              placeholder="Did all our scheduled checks succeed?"
+              autocomplete="off"
+            /><button class="button">
+              Run agent <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+          <p id="liveState" aria-live="polite">
+            Only this computer runs the model. No questions leave this device.
+          </p>
+        </div>
+      </section>
+
+      <section id="trace" class="part">
+        <div class="head">
+          <div>
+            <div class="micro">01 &nbsp; / &nbsp; Inspect the run</div>
+            <h2>Where did the evidence go?</h2>
+          </div>
+          <label class="choose filter"
+            ><select id="clock" aria-label="Select timing experiment">
+              <option value="sdk">Original SDK clock</option>
+              <option value="aligned">Shared clock</option></select
+            ><span aria-hidden="true" class="down">⌄</span></label
+          >
+        </div>
+        <div class="readout">
+          <div class="traceTitle">
+            <div>
+              <strong id="traceRoot">TourScope</strong>
+              <span id="traceMs"></span>
+            </div>
+            <span id="traceId"></span>
+          </div>
+          <div class="traceBody">
+            <div id="events" role="group" aria-label="Call order"></div>
+            <div class="payload">
+              <p class="micro" id="which"></p>
+              <div id="why"></div>
+              <div id="json"></div>
+            </div>
+          </div>
+          <div class="traceNote">
+            <span id="timeNote"></span
+            ><a id="evidenceLink" href="#evidence">See Sentry ↘</a>
+          </div>
+        </div>
+        <details class="probes" id="probes">
+          <summary>
+            Explore the 20 routing questions
+            <span class="mono" id="probeScore"></span>
+          </summary>
+          <p>
+            Each question went to the same local model with the swap fixture. A
+            correct route says which investigation to run. This small English
+            set tests two intents.
+          </p>
+          <div id="probeList"></div>
+        </details>
+      </section>
+      <section id="results" class="part">
+        <div class="head">
+          <div>
+            <div class="micro">02 &nbsp; / &nbsp; Matched experiment</div>
+            <h2>Four false clears. Twice.</h2>
+          </div>
+          <a href="https://github.com/cyber6058/tour-scope/blob/main/verify.py"
+            >Recompute the scores ↗</a
+          >
+        </div>
+        <p class="summary">
+          Keeping the IDs caught every substitution. It also moved all four
+          false clears to a different set of cases. Select any row in the chart
+          to replay one run.
+        </p>
+        <div class="scores" id="scores"></div>
+        <div class="matrix" id="matrix"></div>
+        <div class="legend">
+          <span><b class="good">✓</b> Full match</span
+          ><span><b class="bad">×</b> False clear</span
+          ><span><b class="other">~</b> Other miss</span>
+        </div>
+        <p class="fine">
+          A full match requires the right verdict, missing IDs and degree of
+          certainty. A false clear means the agent claimed coverage when the
+          expected outcome was a gap or unknown. Each rule ran once on each of
+          the same 16 feeds, with one identical discovery prompt.
+        </p>
+        <div class="clockStudy">
+          <div>
+            <div class="micro">
+              A second finding &nbsp; / &nbsp; 84 matched pairs
+            </div>
+            <h3>Page two came first.</h3>
+            <p>
+              The first Sentry timeline displayed page two above page one. Four
+              tools had the same start time. Compare the SDK’s recorded offsets
+              for the same four calls in both runs.
+            </p>
+            <p id="clockSummary"></p>
+            <button class="textLink" data-picture="order">
+              Compare the Sentry timelines ↗
+            </button>
+          </div>
+          <div id="times"></div>
+        </div>
+      </section>
+
+      <section id="evidence" class="part">
+        <div class="head">
+          <div>
+            <div class="micro">03 &nbsp; / &nbsp; Source material</div>
+            <h2>Inside Sentry</h2>
+          </div>
+          <a href="data/spans.json" download="tourscope-spans.json"
+            >Download 437 SDK spans ↓</a
+          >
+        </div>
+        <p class="summary">
+          Open a capture to read it at full size. Trace IDs connect each
+          screenshot to the recorded calls. All offers and feed failures in this
+          project are fictional.
+        </p>
+        <div class="gallery" id="gallery"></div>
+      </section>
+      <section class="end part" id="method">
+        <div>
+          <div class="micro">Reproduce locally</div>
+          <h2>Make your own run.</h2>
+          <p>
+            Recorded replays work without an account. Check both experiments
+            with Python 3.11+ or run Qwen on your CPU using the setup guide.
+          </p>
+        </div>
+        <div>
+          <code>python compare_clocks.py</code
+          ><a
+            class="button"
+            href="https://github.com/cyber6058/tour-scope#run-it-locally"
+            >Open the setup guide <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="frame">
+      <span
+        >TourScope &nbsp; / &nbsp;
+        <a href="https://github.com/cyber6058">cyber6058</a></span
+      ><a href="https://dev.to/challenges/sentry-2026-12-02"
+        >Sentry Agent Tracing Challenge ↗</a
+      >
+    </footer>
+    <dialog id="viewer" aria-labelledby="modalTitle">
+      <div class="caption">
+        <span id="modalTitle"></span
+        ><button aria-label="Close" class="close" autofocus>×</button>
+      </div>
+      <div id="visual"></div>
+      <div class="bottom" id="legend"></div>
+    </dialog>
+  </body>
+</html>
