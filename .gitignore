@@ -15,5 +15,6 @@ local/
 *.DS_Store
 coverage/
 .pytest_cache/
+.ruff_cache/
 node_modules/
 Thumbs.db
