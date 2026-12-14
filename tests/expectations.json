@@ -1,0 +1,98 @@
+{
+ "match": [
+  "COVERED",
+  [],
+  "none"
+ ],
+ "swap": [
+  "GAP",
+  [
+   "K5"
+  ],
+  "exact"
+ ],
+ "extra": [
+  "GAP",
+  [
+   "K5",
+   "K6"
+  ],
+  "exact"
+ ],
+ "repeat": [
+  "COVERED",
+  [],
+  "none"
+ ],
+ "timeout": [
+  "UNKNOWN",
+  [],
+  "unknown"
+ ],
+ "witness": [
+  "GAP",
+  [
+   "K5"
+  ],
+  "minimum"
+ ],
+ "old": [
+  "UNKNOWN",
+  [],
+  "unknown"
+ ],
+ "partial": [
+  "COVERED",
+  [],
+  "none"
+ ],
+ "retired": [
+  "COVERED",
+  [],
+  "none"
+ ],
+ "mixed": [
+  "UNKNOWN",
+  [],
+  "unknown"
+ ],
+ "replaced": [
+  "GAP",
+  [
+   "K7",
+   "K8"
+  ],
+  "exact"
+ ],
+ "unseen": [
+  "GAP",
+  [
+   "K6"
+  ],
+  "exact"
+ ],
+ "edge": [
+  "GAP",
+  [
+   "K5"
+  ],
+  "exact"
+ ],
+ "silent": [
+  "UNKNOWN",
+  [],
+  "unknown"
+ ],
+ "less": [
+  "GAP",
+  [
+   "K7"
+  ],
+  "exact"
+ ],
+ "empty": [
+  "COVERED",
+  [],
+  "none"
+ ]
+}

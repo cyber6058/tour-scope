@@ -1,0 +1,26 @@
+{
+ "job": [
+  "Were any of my four price checks unsuccessful?",
+  "Can you tell me how many of our saved trips were refreshed?",
+  "Did this morning's update finish for every existing listing?",
+  "Did our crawler refresh all four IDs on the list?",
+  "Check the health of the scheduled refresh.",
+  "Were there any failed updates in our saved set?",
+  "Were today's prices pulled for all the tours we watch?",
+  "How did the overnight refresh go?",
+  "Did our update job run cleanly?",
+  "Look for any broken refreshes in my tracker."
+ ],
+ "coverage": [
+  "Does today's supplier feed include anything outside our watchlist?",
+  "Are we keeping an eye on everything that is currently for sale?",
+  "Did the agency put out any new packages that we missed?",
+  "Check the catalog for tours that aren't in my tracker.",
+  "Is every offer from the supplier represented in our selection?",
+  "Which departures belong to an itinerary we haven't picked up yet?",
+  "Is our list missing anything the operator now sells?",
+  "All four refreshed. Did we overlook a new itinerary?",
+  "Compare what we track with everything on offer today.",
+  "Are any trips absent from our watchlist?"
+ ]
+}
