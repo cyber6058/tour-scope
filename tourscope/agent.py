@@ -41,9 +41,9 @@ def run(model, book, feed, question, policy="proof", *, tag=None, conversation=N
     if not question.strip() or len(question) > 350:
         raise ValueError("Ask one short question.")
     run_id = "ts-" + uuid.uuid4().hex[:16]
-    steps = Steps(feed.key, policy)
+    steps = Steps(feed.key, policy, book.clock)
     with run_trace(
-        feed.key, policy, question, run_id, conversation=conversation
+        feed.key, policy, question, run_id, conversation=conversation, clock=steps.clock
     ) as root:
         result = steps.choose(model, PROMPT, question, ["refresh", "discover"])
         route = result["choice"]

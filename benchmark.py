@@ -80,6 +80,12 @@ def main():
         action="store_true",
         help="Send only these fictional cases to the project's SENTRY_DSN",
     )
+    cmd.add_argument(
+        "--clock",
+        choices=["sdk", "aligned"],
+        default="aligned",
+        help="Use sdk for the original timing baseline",
+    )
     args = cmd.parse_args()
     if args.out.exists():
         cmd.error("Use a fresh output directory to preserve the prior run.")
@@ -90,7 +96,8 @@ def main():
     # Exclude one fixed model warm-up from the measured runs and cloud transport.
     model.reply("Choose an action.", "Warm-up", ["ready", "stop"])
     args.out.mkdir(parents=True)
-    book = TraceBook(dsn, "catalog-study" if dsn else "local")
+    stage = "catalog-study" if args.clock == "sdk" else "clock-check"
+    book = TraceBook(dsn, stage if dsn else "local", clock=args.clock)
     expected = read("expectations.json")
     assert set(SCENES) == set(expected)
     schedule = []
@@ -126,6 +133,7 @@ def main():
     metrics = summary(rows, expected)
     result = dict(
         utc=stamp,
+        clock=args.clock,
         mode="send-requested" if args.send else "local",
         metrics=metrics,
         spans=len(book.rows),

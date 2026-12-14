@@ -8,7 +8,9 @@ import json
 import re
 import threading
 from contextlib import contextmanager
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from time import perf_counter_ns
 
 import sentry_sdk as sdk
 from sentry_sdk import ai
@@ -37,8 +39,50 @@ def simplify(span):
     return span["attributes"]
 
 
+class TraceClock:
+    """Use one UTC anchor for a short synchronous run.
+
+    Measure real instants, including sub-millisecond tools. No artificial delays,
+    timestamp sorting or minimum duration. Step numbers survive UI rounding.
+    """
+
+    def __init__(self, mode):
+        self.mode = mode
+        self.utc = datetime.now(UTC)
+        self.origin = perf_counter_ns()
+        self.next_step = 0
+
+    def now(self):
+        return self.utc + timedelta(
+            microseconds=(perf_counter_ns() - self.origin) // 1000
+        )
+
+    @contextmanager
+    def span(self, name, attributes):
+        if self.mode == "sdk":
+            with sdk.start_span(name=name, attributes=attributes) as span:
+                yield span
+            return
+        step = self.next_step
+        self.next_step += 1
+        attributes = {**attributes, "tour.clock": "aligned", "tour.step": step}
+        with sdk.start_span(
+            name=name, attributes=attributes, start_timestamp=self.now()
+        ) as span:
+            try:
+                yield span
+            except BaseException:
+                span.status = "error"
+                raise
+            finally:
+                span.end(end_timestamp=self.now())
+
+
 class TraceBook:
-    def __init__(self, dsn="", stage="local"):
+    def __init__(self, dsn="", stage="local", *, clock="aligned"):
+        if clock not in ("sdk", "aligned"):
+            raise ValueError("Unknown clock")
+        self.clock = clock
         self.rows = []
         self.lock = threading.Lock()
         self.cloud = bool(dsn)
@@ -125,7 +169,7 @@ class TraceBook:
 
 
 @contextmanager
-def run_trace(scene, policy, question, run_id, *, conversation=None):
+def run_trace(scene, policy, question, run_id, *, conversation=None, clock):
     with sdk.isolation_scope() as iso, sdk.new_scope() as scope:
         # SDK contexts can otherwise group multiple CLI runs under one trace.
         iso.set_new_propagation_context()
@@ -140,12 +184,13 @@ def run_trace(scene, policy, question, run_id, *, conversation=None):
             "tour.policy": policy,
             "tour.run": run_id,
         }
-        with sdk.start_span(name="invoke_agent " + AGENT, attributes=attrs) as root:
+        with clock.span("invoke_agent " + AGENT, attrs) as root:
             yield root
 
 
 class Steps:
-    def __init__(self, scene, policy):
+    def __init__(self, scene, policy, clock):
+        self.clock = TraceClock(clock)
         self.common = {
             "tour.fixture": scene,
             "tour.policy": policy,
@@ -161,7 +206,7 @@ class Steps:
             "gen_ai.tool.name": name,
             "gen_ai.tool.call.arguments": packed(args),
         }
-        with sdk.start_span(name="execute_tool " + name, attributes=attrs) as span:
+        with self.clock.span("execute_tool " + name, attrs) as span:
             result = fn()
             span.set_attribute("gen_ai.tool.call.result", packed(result))
             self.sequence.append((name, span.span_id))
@@ -198,7 +243,7 @@ class Steps:
             "gen_ai.system_instructions": system,
             "gen_ai.input.messages": messages("user", user),
         }
-        with sdk.start_span(name="chat " + model.name, attributes=attrs) as span:
+        with self.clock.span("chat " + model.name, attrs) as span:
             result = model.reply(system, user, tools)
             for k, v in {
                 "gen_ai.response.model": model.name,
